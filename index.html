@@ -277,9 +277,12 @@
             </button>
 
             <div id="gen-task-display" style="display: none; margin-top: 20px; padding: 15px; border-radius: 10px; background-color: var(--bg-card, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); text-align: center;">
-                <div id="gen-task-q" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; color: var(--text-primary, #1e293b);"></div>
-                <button id="gen-ans-toggle-btn" onclick="toggleGenTaskAnswer()" style="background-color: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+                <div id="gen-task-q" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 6px; color: var(--text-primary, #1e293b);"></div>
+                <button id="gen-ans-toggle-btn" onclick="toggleGenTaskAnswer()" style="background-color: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;margin-left: 0px;">
                     👁️ პასუხის ნახვა
+                </button>
+                <button onclick="openScratchpad()" style="background-color: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 0px; margin-top: 12px;">
+                    📝 სამუშაო დაფა
                 </button>
                 <div id="gen-task-a" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-color, #cbd5e1); font-size: 1.1rem; color: #27ae60; font-weight: bold;"></div>
             </div>
@@ -331,11 +334,15 @@
             <button id="alg-gen-ans-toggle-btn" onclick="toggleAlgGenTaskAnswer()" style="background-color: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">
                 👁️ პასუხის ნახვა
             </button>
+            <button onclick="openScratchpad()" style="background-color: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 0px; margin-top: 12px;">
+                    📝 სამუშაო დაფა
+                </button>
             <div id="alg-gen-task-a" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-color, #cbd5e1); font-size: 1.1rem; color: #27ae60; font-weight: bold;"></div>
         </div>
     </div>
 </div>
 
+    
 <header>
     <div class="developer-actions" style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
     <button id="report-error-btn" class="action-btn error-btn" onclick="openErrorReport()">
@@ -496,5 +503,29 @@
     });
   }
 </script>
+    
+    <!-- სამუშაო დაფის (Scratchpad) მოდალი -->
+<div id="scratchpad-modal" class="modal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center;">
+    <div class="modal-content" style="max-width: 650px; width: 90%; background: #ffffff; padding: 20px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="margin: 0; color: #1e293b; font-size: 1.25rem;">📝 სამუშაო დაფა</h3>
+            <span class="close-btn" onclick="closeScratchpad()" style="font-size: 1.8rem; cursor: pointer; font-weight: bold; color: #64748b;">&times;</span>
+        </div>
+        
+        <!-- დაფის ტილო (Canvas) -->
+        <canvas id="scratchpad-canvas" width="600" height="380" style="width: 100%; height: 320px; border: 2px dashed #cbd5e1; border-radius: 10px; background-color: #fafafa; cursor: crosshair; touch-action: none; box-sizing: border-box;"></canvas>
+        
+        <!-- პანელი (ფერები და გასუფთავება) -->
+        <div style="margin-top: 15px; display: flex; gap: 12px; justify-content: center; align-items: center;">
+            <button onclick="setPenColor('#1e293b')" title="შავი" style="background: #1e293b; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; cursor: pointer;"></button>
+            <button onclick="setPenColor('#2563eb')" title="ლურჯი" style="background: #2563eb; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; cursor: pointer;"></button>
+            <button onclick="setPenColor('#dc2626')" title="წითელი" style="background: #dc2626; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; cursor: pointer;"></button>
+            
+            <button onclick="clearScratchpad()" style="margin-left: 10px; padding: 8px 16px; background: #ef4444; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                🗑️ გასუფთავება
+            </button>
+        </div>
+    </div>
+</div>
 </body>
 </html>

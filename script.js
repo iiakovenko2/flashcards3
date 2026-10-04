@@ -697,6 +697,7 @@ function renderMatchingGameLogic(matchingData) {
     }
 }
 
+
 let selectedLeft = null;
 let selectedRight = null;
 
@@ -2082,7 +2083,83 @@ function genSystem2x2() {
         a: `$x = ${x}, \\quad y = ${y}$`
     };
 }
+// ==========================================
+// სამუშაო დაფის (Scratchpad) ლოგიკა
+// ==========================================
 
+let scratchCanvas, scratchCtx, isDrawing = false;
+let currentPenColor = '#1e293b';
+
+function openScratchpad() {
+    const modal = document.getElementById('scratchpad-modal');
+    modal.style.display = 'flex';
+    
+    if (!scratchCanvas) {
+        scratchCanvas = document.getElementById('scratchpad-canvas');
+        scratchCtx = scratchCanvas.getContext('2d');
+        
+        // Canvas-ის რეალური ზომის მორგება
+        scratchCanvas.width = scratchCanvas.offsetWidth;
+        scratchCanvas.height = scratchCanvas.offsetHeight;
+        
+        // Mouse Events
+        scratchCanvas.addEventListener('mousedown', startScratchDraw);
+        scratchCanvas.addEventListener('mouseup', stopScratchDraw);
+        scratchCanvas.addEventListener('mousemove', scratchDraw);
+        scratchCanvas.addEventListener('mouseleave', stopScratchDraw);
+        
+        // Touch Events (iPad / Phone / Stylus)
+        scratchCanvas.addEventListener('touchstart', (e) => { 
+            startScratchDraw(e.touches[0]); 
+            e.preventDefault(); 
+        });
+        scratchCanvas.addEventListener('touchend', stopScratchDraw);
+        scratchCanvas.addEventListener('touchmove', (e) => { 
+            scratchDraw(e.touches[0]); 
+            e.preventDefault(); 
+        });
+    }
+}
+
+function closeScratchpad() {
+    document.getElementById('scratchpad-modal').style.display = 'none';
+}
+
+function startScratchDraw(e) {
+    isDrawing = true;
+    scratchCtx.beginPath();
+    const rect = scratchCanvas.getBoundingClientRect();
+    scratchCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+}
+
+function stopScratchDraw() {
+    isDrawing = false;
+    scratchCtx.beginPath();
+}
+
+function scratchDraw(e) {
+    if (!isDrawing) return;
+    const rect = scratchCanvas.getBoundingClientRect();
+    
+    scratchCtx.lineWidth = 3;
+    scratchCtx.lineCap = 'round';
+    scratchCtx.strokeStyle = currentPenColor;
+    
+    scratchCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    scratchCtx.stroke();
+    scratchCtx.beginPath();
+    scratchCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+}
+
+function setPenColor(color) {
+    currentPenColor = color;
+}
+
+function clearScratchpad() {
+    if (scratchCtx && scratchCanvas) {
+        scratchCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    }
+}
 
 
 // 7. AUTOMATED FILE DATA INITIALIZATION TRIGGER
