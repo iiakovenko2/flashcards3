@@ -1331,6 +1331,7 @@ window.generateSkillTask = function(skill) {
         case 'orderOperations': return genOrderOperations();
         case 'decToBin': return genDecToBin();
         case 'binToDec': return genBinToDec();
+        case 'logarithm': return genLogarithm();
         default:
             return {
                 q: "ამ უნარის გენერატორი შემუშავების პროცესშია.",
@@ -1794,6 +1795,105 @@ function genBinToDec() {
         a: `$${num}_{10}$`
     };
 }
+// 24. რიცხვის ლოგარითმის გამოთვლა (გაუმჯობესებული ვერსია)
+function genLogarithm() {
+    const type = getRandomInt(1, 5);
+
+    // 1. მაღალი მთელი ხარისხები (3-დან 6-მდე, 0/1/2-ის გარეშე)
+    if (type === 1) {
+        const options = [
+            { b: 2, min: 3, max: 7 },   // 8 .. 128
+            { b: 3, min: 3, max: 5 },   // 27 .. 243
+            { b: 4, min: 3, max: 4 },   // 64, 256
+            { b: 5, min: 3, max: 4 },   // 125, 625
+            { b: 10, min: 3, max: 5 }   // 1000 .. 100000
+        ];
+        const pick = options[getRandomInt(0, options.length - 1)];
+        const exp = getRandomInt(pick.min, pick.max);
+        const val = Math.pow(pick.b, exp);
+        return {
+            q: `გამოთვალეთ ლოგარითმი: $\\log_{${pick.b}} ${val}$`,
+            a: `$${exp}$`
+        };
+    }
+
+    // 2. უარყოფითი ხარისხები (წილადი არგუმენტით)
+    if (type === 2) {
+        const bases = [2, 3, 4, 5, 6, 7];
+        const b = bases[getRandomInt(0, bases.length - 1)];
+        const maxExp = b <= 3 ? 4 : (b <= 5 ? 3 : 2);
+        const exp = getRandomInt(2, maxExp);
+        const denom = Math.pow(b, exp);
+        return {
+            q: `გამოთვალეთ ლოგარითმი: $\\log_{${b}} \\frac{1}{${denom}}$`,
+            a: `$-${exp}$`
+        };
+    }
+
+    // 3. ფესვები (წილადი პასუხით)
+    if (type === 3) {
+        const cases = [
+            { q: '\\log_{2} \\sqrt{2}', a: '\\frac{1}{2}' },
+            { q: '\\log_{2} \\sqrt{8}', a: '\\frac{3}{2}' },
+            { q: '\\log_{2} \\sqrt[3]{4}', a: '\\frac{2}{3}' },
+            { q: '\\log_{2} \\sqrt[3]{16}', a: '\\frac{4}{3}' },
+            { q: '\\log_{3} \\sqrt{3}', a: '\\frac{1}{2}' },
+            { q: '\\log_{3} \\sqrt{27}', a: '\\frac{3}{2}' },
+            { q: '\\log_{3} \\sqrt[3]{9}', a: '\\frac{2}{3}' },
+            { q: '\\log_{5} \\sqrt{5}', a: '\\frac{1}{2}' },
+            { q: '\\log_{5} \\sqrt[3]{25}', a: '\\frac{2}{3}' },
+            { q: '\\log_{10} \\sqrt{1000}', a: '\\frac{3}{2}' }
+        ];
+        const pick = cases[getRandomInt(0, cases.length - 1)];
+        return {
+            q: `გამოთვალეთ ლოგარითმი: $${pick.q}$`,
+            a: `$${pick.a}$`
+        };
+    }
+
+    // 4. საერთო ფუძეზე დასაყვანი შემთხვევები (მაგ: log_4 8, log_9 27, log_8 16)
+    if (type === 4) {
+        const cases = [
+            { b: 4, v: 8, a: '\\frac{3}{2}' },
+            { b: 8, v: 4, a: '\\frac{2}{3}' },
+            { b: 8, v: 16, a: '\\frac{4}{3}' },
+            { b: 16, v: 8, a: '\\frac{3}{4}' },
+            { b: 4, v: 32, a: '\\frac{5}{2}' },
+            { b: 9, v: 27, a: '\\frac{3}{2}' },
+            { b: 27, v: 9, a: '\\frac{2}{3}' },
+            { b: 27, v: 81, a: '\\frac{4}{3}' },
+            { b: 25, v: 125, a: '\\frac{3}{2}' },
+            { b: 125, v: 25, a: '\\frac{2}{3}' },
+            { b: 4, v: '\\frac{1}{8}', a: '-\\frac{3}{2}' },
+            { b: 9, v: '\\frac{1}{27}', a: '-\\frac{3}{2}' }
+        ];
+        const pick = cases[getRandomInt(0, cases.length - 1)];
+        return {
+            q: `გამოთვალეთ ლოგარითმი: $\\log_{${pick.b}} ${pick.v}$`,
+            a: `$${pick.a}$`
+        };
+    }
+
+    // 5. ათწილადი არგუმენტით
+    const decCases = [
+        { b: 10, v: '0.01', a: '-2' },
+        { b: 10, v: '0.001', a: '-3' },
+        { b: 10, v: '0.0001', a: '-4' },
+        { b: 2, v: '0.5', a: '-1' },
+        { b: 2, v: '0.25', a: '-2' },
+        { b: 2, v: '0.125', a: '-3' },
+        { b: 5, v: '0.2', a: '-1' },
+        { b: 5, v: '0.04', a: '-2' },
+        { b: '0.5', v: '8', a: '-3' },
+        { b: '0.5', v: '16', a: '-4' },
+        { b: '0.25', v: '2', a: '-\\frac{1}{2}' }
+    ];
+    const pick = decCases[getRandomInt(0, decCases.length - 1)];
+    return {
+        q: `გამოთვალეთ ლოგარითმი: $\\log_{${pick.b}} ${pick.v}$`,
+        a: `$${pick.a}$`
+    };
+}
 
 // ==========================================
 // ალგებრული უნარების გენერატორი
@@ -1862,6 +1962,7 @@ function generateAlgebraSkillTask(skill) {
         case 'solveQuadraticFactoring': return genSolveQuadraticFactoring();
         case 'quadraticFormula': return genQuadraticFormula();
         case 'system2x2': return genSystem2x2();
+        case 'trigSpecialAngles': return genTrigSpecialAngles();
         default:
             return { q: "გენერატორი მზადდება...", a: "" };
     }
@@ -2081,6 +2182,55 @@ function genSystem2x2() {
     return {
         q: `ამოხსენით სისტემა: $$\\begin{cases} ${a1}x ${signB1} = ${c1} \\\\ ${a2}x ${signB2} = ${c2} \\end{cases}$$`,
         a: `$x = ${x}, \\quad y = ${y}$`
+    };
+}
+
+// 16. ტრიგონომეტრიული ფუნქციების მნიშვნელობები (sin, cos, tg)
+function genTrigSpecialAngles() {
+    const funcs = ['sin', 'cos', 'tg'];
+    const func = funcs[getRandomInt(0, funcs.length - 1)];
+
+    // ყველა საბაზისო და დაყვანის ფორმულის კუთხე (0°-დან 360°-მდე)
+    const table = [
+        { deg: 0,   sin: '0',                     cos: '1',                     tg: '0' },
+        { deg: 30,  sin: '\\frac{1}{2}',          cos: '\\frac{\\sqrt{3}}{2}',  tg: '\\frac{\\sqrt{3}}{3}' },
+        { deg: 45,  sin: '\\frac{\\sqrt{2}}{2}',  cos: '\\frac{\\sqrt{2}}{2}',  tg: '1' },
+        { deg: 60,  sin: '\\frac{\\sqrt{3}}{2}',  cos: '\\frac{1}{2}',          tg: '\\sqrt{3}' },
+        { deg: 90,  sin: '1',                     cos: '0',                     tg: null },
+        { deg: 120, sin: '\\frac{\\sqrt{3}}{2}',  cos: '-\\frac{1}{2}',         tg: '-\\sqrt{3}' },
+        { deg: 135, sin: '\\frac{\\sqrt{2}}{2}',  cos: '-\\frac{\\sqrt{2}}{2}', tg: '-1' },
+        { deg: 150, sin: '\\frac{1}{2}',          cos: '-\\frac{\\sqrt{3}}{2}', tg: '-\\frac{\\sqrt{3}}{3}' },
+        { deg: 180, sin: '0',                     cos: '-1',                    tg: '0' },
+        { deg: 210, sin: '-\\frac{1}{2}',         cos: '-\\frac{\\sqrt{3}}{2}', tg: '\\frac{\\sqrt{3}}{3}' },
+        { deg: 225, sin: '-\\frac{\\sqrt{2}}{2}', cos: '-\\frac{\\sqrt{2}}{2}', tg: '1' },
+        { deg: 240, sin: '-\\frac{\\sqrt{3}}{2}', cos: '-\\frac{1}{2}',         tg: '\\sqrt{3}' },
+        { deg: 270, sin: '-1',                    cos: '0',                     tg: null },
+        { deg: 300, sin: '-\\frac{\\sqrt{3}}{2}', cos: '\\frac{1}{2}',          tg: '-\\sqrt{3}' },
+        { deg: 315, sin: '-\\frac{\\sqrt{2}}{2}', cos: '\\frac{\\sqrt{2}}{2}',  tg: '-1' },
+        { deg: 330, sin: '-\\frac{1}{2}',         cos: '\\frac{\\sqrt{3}}{2}',  tg: '-\\frac{\\sqrt{3}}{3}' },
+        { deg: 360, sin: '0',                     cos: '1',                     tg: '0' }
+    ];
+
+    // გამოვრიცხოთ განუსაზღვრელი მნიშვნელობები (tg 90°, tg 270°)
+    const validAngles = table.filter(row => row[func] !== null);
+    const pick = validAngles[getRandomInt(0, validAngles.length - 1)];
+
+    // ~25% შემთხვევაში ვაჩვენოთ უარყოფითი ან 360°-ზე მეტი კუთხე
+    let displayDeg = pick.deg;
+    const roll = Math.random();
+    if (pick.deg > 0 && pick.deg < 360) {
+        if (roll < 0.15) {
+            displayDeg = pick.deg - 360; // მაგ: 300° -> -60°
+        } else if (roll < 0.25) {
+            displayDeg = pick.deg + 360; // მაგ: 30° -> 390°
+        }
+    }
+
+    const latexFunc = func === 'tg' ? '\\operatorname{tg}' : `\\${func}`;
+
+    return {
+        q: `გამოთვალეთ: $${latexFunc} ${displayDeg}^{\\circ}$`,
+        a: `$${pick[func]}$`
     };
 }
 // ==========================================
