@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ka">
 <head>
@@ -7,7 +8,12 @@
     
     <!-- PWA Manifest & Theme Color -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4a90e2">
+    <meta name="theme-color" content="#c25934">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -62,7 +68,7 @@
 </div>
 
     <nav style="display: flex; flex-direction: column; gap: 12px; flex-grow: 1;">
-        <button onclick="handleSidebarAction('test')" class="menu-item-btn" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 15px; border: none; border-radius: 12px; background-color: #4a90e2; color: white; font-weight: bold; font-size: 1rem; cursor: pointer; text-align: left; box-sizing: border-box;">
+        <button onclick="handleSidebarAction('test')" class="menu-item-btn" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 15px; border: none; border-radius: 12px; background-color: var(--accent, #c25934); color: white; font-weight: bold; font-size: 1rem; cursor: pointer; text-align: left; box-sizing: border-box;">
             <span style="font-size: 1.15rem;">⏱️</span> შერეული ტესტირება
         </button>
 
@@ -157,7 +163,7 @@
         </div>
         
         <div style="width: 100%; height: 6px; background-color: var(--border-color, #e2e8f0); border-radius: 3px; margin-bottom: 20px; overflow: hidden;">
-            <div id="test-progress-bar" style="width: 0%; height: 100%; background-color: #4a90e2; transition: width 0.3s ease;"></div>
+            <div id="test-progress-bar" style="width: 0%; height: 100%; background-color: var(--accent, #c25934); transition: width 0.3s ease;"></div>
         </div>
         <div id="test-progress-text" style="font-weight: 500; margin-bottom: 15px; color: var(--text-primary);">კითხვა: 1 / 10</div>
 
@@ -167,7 +173,7 @@
         <div id="test-options" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px;">
             </div>
 
-        <button id="test-next-btn" class="category-btn" style="width: 100%; display: none; padding: 15px; background-color: #4a90e2; color: white; font-weight: bold; border: none; border-radius: 12px; cursor: pointer;" onclick="nextTestQuestion()">
+        <button id="test-next-btn" class="category-btn" style="width: 100%; display: none; padding: 15px; background-color: var(--accent, #c25934); color: white; font-weight: bold; border: none; border-radius: 12px; cursor: pointer;" onclick="nextTestQuestion()">
             შემდეგი კითხვა ➔
         </button>
     </div>
@@ -176,12 +182,12 @@
         <div style="font-size: 4rem; margin-bottom: 15px;">📊</div>
         <h2 style="color: var(--text-primary); margin-bottom: 10px;">ტესტირების შედეგი</h2>
         
-        <div style="background-color: rgba(74, 144, 226, 0.1); padding: 20px; border-radius: 12px; margin-bottom: 25px;">
-            <p style="font-size: 1.5rem; font-weight: bold; color: #4a90e2; margin: 0 0 10px 0;" id="results-score">სწორი პასუხები: 0 / 10</p>
+        <div style="background-color: var(--accent-soft, rgba(194, 89, 52, 0.11)); padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+            <p style="font-size: 1.5rem; font-weight: bold; color: var(--accent, #c25934); margin: 0 0 10px 0;" id="results-score">სწორი პასუხები: 0 / 10</p>
             <p style="font-size: 1rem; color: var(--text-primary); margin: 0;" id="results-time">დრო: 00:00</p>
         </div>
 
-        <button onclick="goHomeFromTest()" class="category-btn" style="width: 100%; padding: 15px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; background-color: #4a90e2; color: white;">
+        <button onclick="goHomeFromTest()" class="category-btn" style="width: 100%; padding: 15px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; background-color: var(--accent, #c25934); color: white;">
             მთავარ მენიუში დაბრუნება
         </button>
     </div>
@@ -200,7 +206,7 @@
             <h3 id="app-alert-title" style="margin-top:0; color: var(--text-primary);">შეტყობინება</h3>
             <hr>
             <div id="app-alert-text" style="margin: 20px 0; color: var(--text-primary); font-size: 1.1rem;"></div>
-            <button onclick="closeAppAlert()" class="category-btn" style="padding: 10px 25px; background-color: #4a90e2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+            <button onclick="closeAppAlert()" class="category-btn" style="padding: 10px 25px; background-color: var(--accent, #c25934); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
                 გასაგებია
             </button>
         </div>
@@ -367,7 +373,6 @@
             
             if (query.trim() === "") {
                 if (searchBackBtn) searchBackBtn.style.display = "none";
-                menuContainer.style.display = "grid";
                 menuContainer.classList.remove('searching');
                 createCategoryMenu();
                 return;
@@ -376,6 +381,7 @@
             menuContainer.style.display = "flex";
             menuContainer.style.flexDirection = "column";
             menuContainer.style.alignItems = "center";
+            menuContainer.classList.remove('mode-path');
             menuContainer.classList.add('searching');
             menuContainer.innerHTML = ""; 
 
@@ -472,7 +478,6 @@
             aEl.style.display = 'none';
             btnEl.innerText = '👁️ პასუხის ნახვა';
 
-            // Placeholder generation routing (Logic functions will reside in script.js)
             if (typeof window.generateSkillTask === 'function') {
                 const task = window.generateSkillTask(skill);
                 qEl.innerHTML = task.q;
