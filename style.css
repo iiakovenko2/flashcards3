@@ -1042,3 +1042,92 @@ body.dark-mode .hint-button {
     margin-top: 16px !important;
     font-size: 1.15rem !important;
 }
+/* ==========================================================================
+   12. Editorial Brand Banner (Replaces plain app-title)
+   ========================================================================== */
+.brand-banner {
+    width: 96%;
+    max-width: 720px;
+    margin: 6px auto 14px;
+    padding: 18px 22px;
+    border-radius: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+/* Subtle terracotta accent stripe along the top edge */
+.brand-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--accent), #e08d6d 60%, transparent);
+}
+
+/* Subtle mathematical grid texture on the right side */
+.brand-banner::after {
+    content: "∑  ∫  π  √";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    opacity: 0.1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.brand-banner-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-name {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+.brand-subtitle {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+}
+
+@media (max-width: 520px) {
+    .brand-banner::after {
+        display: none;
+    }
+    .brand-name {
+        font-size: 1.3rem;
+    }
+}
